@@ -41,7 +41,7 @@ export default async function ProductPage({
       </nav>
 
       {/* PRODUCT */}
-      <section className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
+      <section className="mx-auto max-w-7xl px-6 py-12 sm:py-16 md:px-10 md:py-24">
         <div className="grid items-center gap-14 md:grid-cols-2 md:gap-20">
           {/* IMAGE */}
           <div
@@ -65,7 +65,7 @@ export default async function ProductPage({
               VÉRDE / {product.category}
             </p>
 
-            <h1 className="font-serif text-6xl leading-[0.9] tracking-tight md:text-8xl">
+            <h1 className="font-serif text-5xl leading-[0.9] tracking-tight sm:text-6xl md:text-8xl">
               {product.name}
             </h1>
 

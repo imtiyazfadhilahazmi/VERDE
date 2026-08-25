@@ -2,7 +2,10 @@ import Navbar from "./components/navbar";
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#F5F0E8] text-[#352A40]">
+    <main
+      id="top"
+      className="min-h-screen overflow-hidden bg-[#F5F0E8] text-[#352A40]"
+    >
       {/* NAVBAR */}
       <Navbar />
 

@@ -30,7 +30,7 @@ export default function ProductsPage() {
         </p>
 
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <h1 className="max-w-4xl font-serif text-6xl leading-[0.95] tracking-tight md:text-8xl">
+          <h1 className="max-w-4xl font-serif text-5xl leading-[0.92] tracking-tight sm:text-6xl md:text-8xl">
             Something
             <br />
             <span className="italic">sweet.</span>
@@ -45,7 +45,7 @@ export default function ProductsPage() {
 
       {/* PRODUCTS */}
       <section className="mx-auto max-w-7xl px-6 pb-32 md:px-10">
-        <div className="grid gap-x-6 gap-y-16 md:grid-cols-2">
+        <div className="mt-14 grid gap-x-6 gap-y-16 sm:mt-16 md:grid-cols-2">
           {products.map((product, index) => (
             <Link
               key={product.id}
@@ -55,7 +55,7 @@ export default function ProductsPage() {
               }`}
             >
               <div
-                className="relative aspect-[4/5] overflow-hidden rounded-[2rem]"
+                className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] sm:rounded-[2rem]"
                 style={{ backgroundColor: product.accent }}
               >
                 <img

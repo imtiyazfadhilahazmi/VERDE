@@ -3,14 +3,24 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { useEffect } from "react";
 import { products } from "@/data/products";
 
 export default function OrderPage() {
   const searchParams = useSearchParams();
   const productSlug = searchParams.get("product");
 
-  const selectedProduct =
-    products.find((product) => product.slug === productSlug) ?? products[0];
+  const [selectedProductSlug, setSelectedProductSlug] = useState(
+    productSlug ?? ""
+  );
+
+  const selectedProduct = products.find(
+    (product) => product.slug === selectedProductSlug
+  );
+
+  useEffect(() => {
+    setSelectedProductSlug(productSlug ?? "");
+  }, [productSlug]);
 
   const [submitted, setSubmitted] = useState(false);
 
@@ -65,15 +75,15 @@ export default function OrderPage() {
         </div>
       </header>
 
-      <section className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28">
-        <div className="grid gap-16 md:grid-cols-[1fr_0.8fr]">
+      <section className="mx-auto max-w-7xl px-6 py-16 sm:py-20 md:px-10 md:py-28">
+        <div className="grid gap-12 sm:gap-16 md:grid-cols-[1fr_0.8fr]">
           {/* LEFT */}
           <div>
             <p className="mb-6 text-xs uppercase tracking-[0.35em] text-[#352A40]/50">
               VÉRDE / Order
             </p>
 
-            <h1 className="font-serif text-6xl leading-[0.9] md:text-8xl">
+            <h1 className="font-serif text-5xl leading-[0.9] sm:text-6xl md:text-8xl">
               Let&apos;s make
               <br />
               something
@@ -95,27 +105,85 @@ export default function OrderPage() {
             }}
             className="space-y-8"
           >
-            {/* SELECTED PRODUCT */}
-            <div className="rounded-3xl bg-[#5A4768] p-6 text-[#F5F0E8]">
-              <p className="text-xs uppercase tracking-[0.25em] text-[#F5F0E8]/50">
-                Selected dessert
-              </p>
+          </form>
 
-              <div className="mt-4 flex items-center justify-between gap-5">
+          {/* DESSERT SELECTION */}
+          <div className="rounded-3xl bg-[#5A4768] p-6 text-[#F5F0E8]">
+            <p className="text-xs uppercase tracking-[0.25em] text-[#F5F0E8]/50">
+              Choose your dessert
+            </p>
+
+            <div className="mt-5 space-y-3">
+              {products.map((product) => {
+                const isSelected = selectedProductSlug === product.slug;
+
+                return (
+                  <button
+                    key={product.slug}
+                    type="button"
+                    onClick={() => setSelectedProductSlug(product.slug)}
+                    className={`w-full rounded-2xl border p-4 text-left transition-all duration-300 ${
+                      isSelected
+                        ? "border-[#F5F0E8] bg-[#F5F0E8] text-[#352A40]"
+                        : "border-[#F5F0E8]/15 hover:border-[#F5F0E8]/50"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-4">
+                      <div>
+                        <h2 className="font-serif text-2xl">
+                          {product.name}
+                        </h2>
+
+                        <p
+                          className={`mt-1 text-sm ${
+                            isSelected
+                              ? "text-[#352A40]/60"
+                              : "text-[#F5F0E8]/50"
+                          }`}
+                        >
+                          {product.ingredients.join(" · ")}
+                        </p>
+                      </div>
+
+                      <p className="shrink-0 text-sm">
+                        {product.price}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+            <div className="mt-4 flex items-center justify-between gap-5">
+              {selectedProduct ? (
+                <>
+                  <div>
+                    <h2 className="font-serif text-3xl">
+                      {selectedProduct.name}
+                    </h2>
+
+                    <p className="mt-1 text-sm text-[#F5F0E8]/60">
+                      {selectedProduct.ingredients.join(" · ")}
+                    </p>
+                  </div>
+
+                  <p className="text-sm">
+                    {selectedProduct.price}
+                  </p>
+                </>
+              ) : (
                 <div>
                   <h2 className="font-serif text-3xl">
-                    {selectedProduct.name}
+                    Choose a dessert
                   </h2>
 
                   <p className="mt-1 text-sm text-[#F5F0E8]/60">
-                    {selectedProduct.ingredients.join(" · ")}
+                    Select a dessert from our collection first.
                   </p>
                 </div>
-
-                <p className="text-sm">
-                  {selectedProduct.price}
-                </p>
-              </div>
+              )}
+            </div>
             </div>
 
             {/* NAME */}
@@ -215,7 +283,8 @@ export default function OrderPage() {
 
             <button
               type="submit"
-              className="w-full rounded-full bg-[#352A40] px-8 py-5 text-sm text-[#F5F0E8] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+              disabled={!selectedProduct}
+              className="w-full rounded-full bg-[#352A40] px-8 py-5 text-sm text-[#F5F0E8] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:translate-y-0 disabled:hover:shadow-none"
             >
               Submit order request →
             </button>
@@ -223,8 +292,6 @@ export default function OrderPage() {
             <p className="text-center text-xs leading-5 text-[#352A40]/40">
               Fictional portfolio project — no real order will be processed.
             </p>
-          </form>
-        </div>
       </section>
     </main>
   );

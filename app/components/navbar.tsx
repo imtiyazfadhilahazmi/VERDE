@@ -2,16 +2,29 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  const handleLogoClick = () => {
+    setOpen(false);
+
+    if (pathname === "/") {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }
+  };
 
   return (
     <nav className="fixed top-0 z-50 w-full border-b border-[#352A40]/10 bg-[#F5F0E8]/85 backdrop-blur-xl">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 md:px-10">
         <Link
           href="/"
-          onClick={() => setOpen(false)}
+          onClick={handleLogoClick}
           className="relative z-20 font-serif text-3xl tracking-tight transition-opacity hover:opacity-60"
         >
           VÉRDE
@@ -20,13 +33,6 @@ export default function Navbar() {
         {/* DESKTOP */}
         <div className="hidden items-center gap-10 text-sm md:flex">
           <a
-            href="#collection"
-            className="transition-opacity hover:opacity-50"
-          >
-            Collection
-          </a>
-
-          <a
             href="#story"
             className="transition-opacity hover:opacity-50"
           >
@@ -34,17 +40,24 @@ export default function Navbar() {
           </a>
 
           <a
-            href="#contact"
+            href="#collection"
             className="transition-opacity hover:opacity-50"
           >
-            Contact
+            Collection
+          </a>
+
+          <a
+            href="/order"
+            className="rounded-full border border-[#352A40] px-5 py-2 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#352A40] hover:text-[#F5F0E8]"
+          >
+            Order
           </a>
 
           <a
             href="#contact"
-            className="rounded-full border border-[#352A40] px-5 py-2 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#352A40] hover:text-[#F5F0E8]"
+            className="transition-opacity hover:opacity-50"
           >
-            Order
+            Contact
           </a>
         </div>
 
@@ -72,14 +85,6 @@ export default function Navbar() {
       >
         <div className="flex flex-col px-6 py-8">
           <a
-            href="#collection"
-            onClick={() => setOpen(false)}
-            className="border-b border-[#352A40]/10 py-5 font-serif text-3xl"
-          >
-            Collection
-          </a>
-
-          <a
             href="#story"
             onClick={() => setOpen(false)}
             className="border-b border-[#352A40]/10 py-5 font-serif text-3xl"
@@ -88,19 +93,27 @@ export default function Navbar() {
           </a>
 
           <a
-            href="#contact"
+            href="#collection"
             onClick={() => setOpen(false)}
             className="border-b border-[#352A40]/10 py-5 font-serif text-3xl"
           >
-            Contact
+            Collection
           </a>
 
           <a
             href="/order"
             onClick={() => setOpen(false)}
-            className="mt-6 rounded-full bg-[#352A40] px-6 py-4 text-center text-sm text-[#F5F0E8]"
+            className="border-b border-[#352A40]/10 py-5 font-serif text-3xl"
           >
-            Start an order →
+            Order
+          </a>
+
+          <a
+            href="#contact"
+            onClick={() => setOpen(false)}
+            className="border-b border-[#352A40]/10 py-5 font-serif text-3xl"
+          >
+            Contact
           </a>
         </div>
       </div>
